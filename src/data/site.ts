@@ -12,7 +12,7 @@
  * Up For Air does, and write to what a customer wants (time and attention back without a
  * fight with willpower, minutes that feel good to earn, a kind bunny, privacy). The
  * differences between Free and Premium appear only in the pricing cards; nowhere else says
- * "on Premium", "Free has" or "one way at a time". The screenshots show Up For Air Premium,
+ * "on Premium", "Free has" or "except zones". The screenshots show Up For Air Premium,
  * and `footer.screenshotNote` says so. The device is "iPhone and iPad", with iOS 18 or
  * iPadOS 18 or later. The screenshots show the app's Debug mock day, so take numbers and
  * words from facts.md, not from the pictures.
@@ -32,12 +32,13 @@ const storeHref = live ? launch.appStoreUrl : '/#newsletter';
 const storeLabel = live ? 'Get the app' : 'Get notified';
 
 /**
- * Prices and the trial, from the app's local StoreKit file (Config/UpForAir.storekit).
+ * Prices and the trials, from the app's local StoreKit file (Config/UpForAir.storekit).
  * Check them against App Store Connect before launch. Every sentence that names a price or
- * the trial length reads it from here, so a change is one edit.
+ * a trial length reads it from here, so a change is one edit. Each plan's free trial is one
+ * unit of time: a month on the yearly plan (P1M) and a week on the monthly plan (P1W).
  */
-const prices = { yearly: '$44.99', monthly: '$6.99', yearlyPerMonth: '$3.75' };
-const trialDays = 21;
+const prices = { yearly: '$39.99', monthly: '$6.99', yearlyPerMonth: '$3.33' };
+const trial = { yearly: 'month', monthly: 'week' };
 
 /** Up For Air runs on iPhone and iPad (Luke, 2026-10-11). */
 const devices = 'iPhone and iPad';
@@ -298,7 +299,7 @@ export const features = {
     },
     {
       title: 'Five ways up top.',
-      body: 'A walk, a workout, a few mindful minutes, a focus block with your phone down, or a visit to the gym. Each one earns minutes, and your Daily cap keeps a big day up top from becoming a long night.',
+      body: 'A walk, a workout, a few mindful minutes, a focus block with your phone down, or a visit to the library. Each one earns minutes, and your Daily cap keeps a big day up top from becoming a long night.',
     },
     {
       title: 'Back up at 3:40.',
@@ -363,7 +364,7 @@ export const features = {
 export const more = {
   tag: 'More up top',
   title: 'Little things that <em>keep you up top.</em>',
-  subtitle: 'It works where your day happens: at your desk, at the gym, and on your Lock Screen.',
+  subtitle: 'It works where your day happens: at your desk, at the library, and on your Lock Screen.',
   items: [
     {
       icon: 'checkpoint',
@@ -373,7 +374,7 @@ export const more = {
     {
       icon: 'zone',
       title: 'Zones',
-      body: 'Draw a circle around the gym, the library, or the park. Arriving earns 5 min, and every 5 minutes you stay earns 1 more. With location set to Always, it counts even when the app is closed. We never record where you go.',
+      body: 'Draw a circle around the library, the park, or a friend’s home. Arriving earns 5 min, and every 5 minutes you stay earns 1 more. With location set to Always, it counts even when the app is closed. We never record where you go, only when you arrive at and leave your zones.',
     },
     {
       icon: 'sun',
@@ -392,22 +393,22 @@ export const more = {
     },
     {
       icon: 'health',
-      title: 'No account, no server',
-      body: 'No ads either, and nothing is ever sent to us. Your minutes, your zones, and your Health data stay on your device.',
+      title: 'No account needed',
+      body: 'No ads and no analytics, and on its own Up For Air sends nothing to us. If you want backup and sync, you sign in with Apple first, and the privacy policy says exactly what goes.',
     },
   ],
 };
 
 export const pricing = {
   tag: 'Pricing',
-  title: `Try it all, <em>free for ${trialDays} days.</em>`,
+  title: `Try it all, <em>free for a ${trial.yearly}.</em>`,
   /**
-   * The app reminds you before the trial ends (the reminder is being built, and it ships with
-   * the paywall). The site names no number of days, because the trial can change.
+   * The app reminds you before the trial ends, if notifications are on (SubscriptionManager
+   * in the app). The site names no number of days, because the trial can change.
    */
   subtitle: 'Premium is everything on this page. We’ll remind you before your free trial ends.',
-  /** 46% is $44.99 against 12 × $6.99. The app itself prints no percent. */
-  toggle: { monthly: 'Monthly', yearly: 'Yearly', badge: 'Save 46%', srLabel: 'Bill yearly' },
+  /** 52% is $39.99 against 12 × $6.99. The app itself prints no percent. */
+  toggle: { monthly: 'Monthly', yearly: 'Yearly', badge: 'Save 52%', srLabel: 'Bill yearly' },
   free: {
     name: 'Free',
     price: '$0',
@@ -419,7 +420,7 @@ export const pricing = {
     features: [
       'Earn and spend minutes',
       'Two apps, two categories, two websites',
-      'One way to earn minutes at a time',
+      'Every way to earn minutes except zones',
       'One checkpoint',
       'Pauses, widgets, and Shortcuts',
     ],
@@ -427,15 +428,19 @@ export const pricing = {
   premium: {
     name: 'Premium',
     bestValue: 'Best value',
-    monthly: { price: prices.monthly, period: 'a month', note: 'Cancel anytime.' },
+    monthly: {
+      price: prices.monthly,
+      period: 'a month',
+      note: `Free for a ${trial.monthly}, then ${prices.monthly} a month. Cancel anytime.`,
+    },
     yearly: {
       price: prices.yearly,
       period: 'a year',
       perMonth: `${prices.yearlyPerMonth} a month`,
-      note: `Free for ${trialDays} days, then ${prices.yearly} a year. Cancel anytime.`,
+      note: `Free for a ${trial.yearly}, then ${prices.yearly} a year. Cancel anytime.`,
     },
     description: 'Every way to earn minutes, unlimited rabbit holes, zones, and checkpoints.',
-    cta: { monthly: 'Subscribe monthly', yearly: `Start ${trialDays} days free`, href: brand.primaryCta.href },
+    cta: { monthly: `Start a ${trial.monthly} free`, yearly: `Start a ${trial.yearly} free`, href: brand.primaryCta.href },
     featuresLabel: 'Free, plus:',
     features: [
       'All five ways to earn minutes, at once',
@@ -461,7 +466,7 @@ export const faq = {
     },
     {
       q: 'How much does it cost?',
-      a: `Up For Air is free to download. Premium, with everything on this page, is ${prices.yearly} a year with the first ${trialDays} days free, or ${prices.monthly} a month. We’ll remind you before the trial ends, and you can cancel anytime. The plans above show what each one includes.`,
+      a: `Up For Air is free to download. Premium, with everything on this page, is ${prices.yearly} a year with the first ${trial.yearly} free, or ${prices.monthly} a month with the first ${trial.monthly} free. We’ll remind you before the trial ends, and you can cancel anytime. The plans above show what each one includes.`,
     },
     {
       q: 'Is there a limit to what I can earn?',
@@ -469,7 +474,7 @@ export const faq = {
     },
     {
       q: 'What does Up For Air read from Apple Health?',
-      a: 'Steps, workouts, and mindful minutes, read only, on your device. From a workout it reads only how long it lasted, and it never changes your Health data.',
+      a: 'Steps, workouts, and mindful minutes, read only. It never changes your Health data, and it never uses it for ads. If you turn on backup, a copy of the amounts goes to our server.',
     },
     {
       q: 'What if I skip a day?',
@@ -516,6 +521,8 @@ export const footer = {
       title: 'Information',
       links: [
         { label: 'Help', href: '/help' },
+        { label: 'Privacy', href: 'https://temperanda.com/privacy/up-for-air/' },
+        { label: 'Consumer health data', href: 'https://temperanda.com/privacy/up-for-air-health-data/' },
         { label: 'Contact', href: `mailto:${brand.contactEmail}` },
       ],
     },
@@ -573,12 +580,12 @@ export const help = {
           a: 'Yes. The Daily cap is the most you can earn in one day, all ways together, checkpoints included. It starts at 60 min, and you can choose 30, 60, 90, or 120 min, or no cap, on the Earn tab. Lowering it later in the day keeps what you already earned.',
         },
         {
-          q: 'What’s Most to spare?',
+          q: 'What’s Most earned to spare?',
           a: 'The most minutes you can have to spare at once. It starts at 180 min, and you can change it in Settings. When you reach it, earning stops until you spend some, and you keep every minute you have.',
         },
         {
           q: 'Where do steps, workouts, and mindful minutes come from?',
-          a: 'From Apple Health, on your device only. Up For Air reads them and never writes to Health. Turning a way off keeps what you already earned.',
+          a: 'From Apple Health. Up For Air reads them and never writes to Health. Turning a way off keeps what you already earned.',
         },
         {
           q: 'What’s a focus block?',
@@ -586,7 +593,7 @@ export const help = {
         },
         {
           q: 'How do zones work?',
-          a: 'Draw a circle on the map around a place you go, like the gym or the library. Arriving earns 5 min, and every 5 minutes you stay earns 1 more. With location set to Always, arrivals count even when the app is closed. We never record where you go, only that you reached one of your zones.',
+          a: 'Draw a circle on the map around a place you go, like the library or the park. Arriving earns 5 min, and every 5 minutes you stay earns 1 more. With location set to Always, arrivals count even when the app is closed. We never record where you go, only when you arrive at and leave your zones.',
         },
       ],
     },
@@ -654,15 +661,29 @@ export const help = {
       items: [
         {
           q: 'What’s in Premium?',
-          a: 'Everything Up For Air can do: all five ways to earn minutes, as many rabbit holes and checkpoints as you like, and zones. The pricing on the home page lists both plans in full.',
+          a: 'Everything Up For Air can do: all five ways to earn minutes, as many rabbit holes and checkpoints as you like, zones, and backup and sync across your iPhone and iPad. The pricing on the home page lists both plans in full.',
         },
         {
           q: 'How much is it?',
-          a: `${prices.yearly} a year, with the first ${trialDays} days free, or ${prices.monthly} a month. If you start the free trial, we’ll remind you before it ends.`,
+          a: `${prices.yearly} a year, with the first ${trial.yearly} free, or ${prices.monthly} a month, with the first ${trial.monthly} free. If you start the free trial, we’ll remind you before it ends.`,
         },
         {
           q: 'How do I cancel?',
           a: 'Premium is an App Store subscription, so you manage or cancel it in your Apple Account settings, anytime. Premium stays until the period ends. After that, the app keeps working, and we never delete the minutes you earned.',
+        },
+      ],
+    },
+    {
+      id: 'privacy',
+      title: 'Privacy',
+      items: [
+        {
+          q: 'What leaves my iPhone or iPad?',
+          a: 'Without backup, nothing goes to our server. Purchases go through Apple and RevenueCat, and map searches and Siri go to Apple. If you turn on backup and sync, you sign in with Apple, and a copy of your Up For Air data goes to our server, which Google runs for us in the US. It includes your steps, workouts, and mindful minutes, and your zones with the times you were there. The apps you lock never leave your device.',
+        },
+        {
+          q: 'How do I delete my data?',
+          a: 'In the app, go to Settings › Backup › Delete account. Backup stops at once, and we delete your account and its copy within four weeks. Deleting the app deletes everything on that device. If you no longer have the app, email us.',
         },
       ],
     },
