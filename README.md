@@ -46,7 +46,7 @@ Requires Node 22.12 or newer.
 - **Section pill nav** – appears on scroll, highlights the visible section, hides after 5 s idle (`SectionNav.astro`).
 - **Features** – hover / tap a feature to switch between three app screens: the Rabbit holes page (an HTML replica drawn at the captures' scale, because the simulator has no Screen Time), the Earn tab and the screen that asks how long (both real captures) (`Features.astro`).
 - **Guilt trip** – the app's seventeen lines, with the time-of-day lines only at their time of day, dealt from a shuffled deck. The line types at 30 characters a second, then the two replies fade in and type in a random order, and you choose one by holding it for three seconds, as in the app. A screen reader can choose with one activation. "Another line" deals the next (`GuiltTrip.astro`).
-- **Pricing toggle** – monthly vs yearly Premium, with the yearly trial note (`Pricing.astro`).
+- **Pricing toggle** – monthly vs yearly Premium, with each plan's trial note (`Pricing.astro`).
 - **FAQ** – single-open accordion (`Faq.astro`).
 - **Scroll-in reveals** – any element with `data-appear` (`src/scripts/appear.ts`).
 
@@ -63,9 +63,9 @@ says "Free on the App Store".
 - Flip `launch.state` and set `launch.appStoreUrl`.
 - Set `brand.contactEmail` and `site` in `astro.config.mjs` to the real values. The social image and canonical URLs are built from `site`.
 - Point `footer.newsletter.action` at a form endpoint.
-- Add a privacy policy page and link it from the footer (the app's draft is not final).
-- Check prices against App Store Connect: the site shows $6.99 a month, $44.99 a year (shown as $3.75 a month and "Save 46%"), and a 21-day trial on yearly only. These come from the app's local StoreKit file.
-- Make sure the trial reminder ships. The site says that the app reminds you before the free trial ends (`pricing`, the FAQ and the help page), and it names no number of days, because the trial length can change. The trial length and the prices are one constant each at the top of `site.ts`.
+- The footer links the privacy policy and the consumer health data policy on temperanda.com. Check that both pages are live before launch.
+- Check prices against App Store Connect: the site shows $6.99 a month with a one-week free trial, and $39.99 a year (shown as $3.33 a month and "Save 52%") with a one-month free trial. These come from the app's local StoreKit file.
+- Make sure the trial reminder ships. The site says that the app reminds you before the free trial ends (`pricing`, the FAQ and the help page), and it names no number of days, because the trial length can change. The trial lengths and the prices are two constants at the top of `site.ts`.
 - The site says "iPhone and iPad" and "iOS 18 or iPadOS 18 or later" (Luke, 2026-10-11). An iPad cannot read NFC, so the help page says that checkpoint tags need an iPhone and that a printed card works on both. Test the app on an iPad before launch.
 - Keep every screenshot on a Premium account. The site describes every feature as part of the app, keeps the differences between Free and Premium in the pricing cards, and says "Screenshots show Up For Air Premium." in the footer (`footer.screenshotNote`). Every capture on the site is a Premium one, including the Earn tab with all five ways on.
 - Confirm the Vecteezy licence for the stock bunnies (file 59868990). Under the Free licence the footer credit ("Bunny illustrations from Vecteezy.com", `footer.artCredit`) must stay; under the Pro licence it may go.
